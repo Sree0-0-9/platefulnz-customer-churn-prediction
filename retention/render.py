@@ -165,6 +165,10 @@ def render(root):
 
 {v['note']}
 
+## Power BI dashboard
+
+[![Power BI: the share of buyers returning each month, active buyers and eligible cohorts in the independent PlatefulNZ simulation](screenshots/PlatefulNZ_Retention.png)](screenshots/PlatefulNZ_Retention.png?raw=true)
+
 ## Explore
 
 ![{TITLES[i]} dashboard](Preview.png)

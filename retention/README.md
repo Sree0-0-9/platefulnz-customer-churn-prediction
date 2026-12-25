@@ -19,6 +19,10 @@ Group 1 accounts for 60.1% of revenue. Compare customer tenure before interpreti
 
 Gap is months since last purchase. Orders and tenure are per buyer. Suggested actions are hypotheses, not measured campaign effects.
 
+## Power BI dashboard
+
+[![Power BI: the share of buyers returning each month, active buyers and eligible cohorts in the independent PlatefulNZ simulation](screenshots/PlatefulNZ_Retention.png)](screenshots/PlatefulNZ_Retention.png?raw=true)
+
 ## Explore
 
 ![PlatefulNZ | RFM segmentation and cohort retention dashboard](Preview.png)
