@@ -1,0 +1,11 @@
+DEFINE
+    MEASURE 'Study'[Repeat purchase %] = IF(HASONEVALUE('Study'[month]), DIVIDE(SUM('Study'[active]), SUM('Study'[starters])))
+    MEASURE 'Study'[Returning buyers] = IF(HASONEVALUE('Study'[month]), SUM('Study'[active]))
+    MEASURE 'Study'[First buyers] = IF(HASONEVALUE('Study'[month]), SUM('Study'[starters]))
+    MEASURE 'Study'[Not active] = IF(HASONEVALUE('Study'[month]), SUM('Study'[inactive]))
+EVALUATE
+SUMMARIZECOLUMNS('Study'[cohort], 'Study'[month],
+    "Repeat purchase %", [Repeat purchase %],
+    "Returning buyers", [Returning buyers],
+    "First buyers", [First buyers],
+    "Not active", [Not active])

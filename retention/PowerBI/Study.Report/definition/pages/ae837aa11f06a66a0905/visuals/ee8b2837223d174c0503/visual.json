@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ee8b2837223d174c0503",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "z": 3,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "cohort"
+                }
+              },
+              "queryRef": "Study.cohort",
+              "nativeQueryRef": "cohort"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "Study.month",
+              "nativeQueryRef": "month"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Repeat purchase %"
+                }
+              },
+              "queryRef": "Study.Repeat purchase %",
+              "nativeQueryRef": "Repeat purchase %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Returning buyers"
+                }
+              },
+              "queryRef": "Study.Returning buyers",
+              "nativeQueryRef": "Returning buyers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "First buyers"
+                }
+              },
+              "queryRef": "Study.First buyers",
+              "nativeQueryRef": "First buyers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Not active"
+                }
+              },
+              "queryRef": "Study.Not active",
+              "nativeQueryRef": "Not active"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

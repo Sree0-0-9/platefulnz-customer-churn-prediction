@@ -2,6 +2,8 @@
 
 This project applies predictive analytics to identify churn risk for a New Zealand meal-kit subscription business.
 
+**Separate synthetic extension:** [RFM segmentation and cohort retention](retention/README.md). Open `retention/Dashboard.html` locally to compare buyer groups and monthly repeat purchases. The synthetic purchase history is not the original academic dataset and does not validate its churn model.
+
 ## Business Problem
 
 Subscription businesses need to identify customers at risk of churn before they cancel. This project models retention behaviour and highlights the customer attributes and engagement patterns that can inform targeted retention strategies.

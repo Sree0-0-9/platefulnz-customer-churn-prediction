@@ -1,0 +1,91 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "ee8b2837223d174c0501",
+  "position": {
+    "x": 650,
+    "y": 18,
+    "z": 1,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "cohort"
+                }
+              },
+              "queryRef": "Study.cohort",
+              "nativeQueryRef": "cohort"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "Study.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Study"
+                    }
+                  },
+                  "Property": "Returning buyers"
+                }
+              },
+              "queryRef": "Study.Returning buyers",
+              "nativeQueryRef": "Returning buyers"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Study"
+                  }
+                },
+                "Property": "cohort"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

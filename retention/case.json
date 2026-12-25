@@ -1,0 +1,9 @@
+{
+  "number": "05",
+  "title": "PlatefulNZ retention",
+  "lens": "Customer analytics",
+  "tool": "K-Means",
+  "prompt": "Who comes back for another box?",
+  "kind": "Extension",
+  "author": "Sreenath Suman"
+}

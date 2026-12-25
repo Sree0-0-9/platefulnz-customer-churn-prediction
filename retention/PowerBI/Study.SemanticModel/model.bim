@@ -1,0 +1,103 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-NZ",
+    "tables": [
+      {
+        "name": "Study",
+        "columns": [
+          {
+            "name": "joined",
+            "dataType": "double",
+            "sourceColumn": "joined",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age",
+            "dataType": "double",
+            "sourceColumn": "age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "starters",
+            "dataType": "double",
+            "sourceColumn": "starters",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active",
+            "dataType": "double",
+            "sourceColumn": "active",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "retention",
+            "dataType": "double",
+            "sourceColumn": "retention",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cohort",
+            "dataType": "string",
+            "sourceColumn": "cohort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month",
+            "dataType": "string",
+            "sourceColumn": "month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "inactive",
+            "dataType": "double",
+            "sourceColumn": "inactive",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Repeat purchase %",
+            "expression": "IF(HASONEVALUE('Study'[month]), DIVIDE(SUM('Study'[active]), SUM('Study'[starters])))",
+            "formatString": "0.00%;(0.00%);0.00%"
+          },
+          {
+            "name": "Returning buyers",
+            "expression": "IF(HASONEVALUE('Study'[month]), SUM('Study'[active]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "First buyers",
+            "expression": "IF(HASONEVALUE('Study'[month]), SUM('Study'[starters]))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Not active",
+            "expression": "IF(HASONEVALUE('Study'[month]), SUM('Study'[inactive]))",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Study",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Raw = Binary.Decompress(Binary.FromText(\"dZZdilw3EIXfexW9gEsjVemvHg0hDwYnD1nBZNLYE5JuM24bsvucU3XvSBOIW4LB+ijVPfWj+vP+crv+sT19vm7fHk+vj+vrt+3p+fHy47q9Xh/X2+Plftue71/ur4/t7/vt8WV7ucX5KW9py6PHvqTj35by+ePTbfvEPwHlAErb0qWP1MtoTSeUt5JBSVDZQDXdf5OSrQ1Q6pQNQFVKaiX3PCHdhgEqAeGOS7Gu0iQt95XNCqDqUKclGskiZhPCaaKp5hTdvai2YUNtcQqnQlshQe2kUhlZhpZJ4VSpw3CqVFCH64vvOC0CypxS2srWR0u2ioXT6pqG8kpj+CO32nt9w3haaSyH9pqJOVPSvJOntZ0EYRQR3+/CKOefr7/vYcRRAD0xjLDF1SYERQXUboahu7QsvnRSsg1eqEF5sKu25GtSiHJSYCWwRGOl91gTQ5wzrVXHBo2VlIwrTwqhVBprTkVW5GFcNimG0kB1pzptaa2Da3GMaUxbw6kWAc+DSyaFUNYKyoISBrxbrEkhlM11DfUrHRMdnWtiDGWzkzJGcJL7XYz0/OnpdY+RMkYEqpda7TLgiE4IMSIlQamXGiQlKJPih4HSoLLX2m6qTAq1NkAVp8wj1FrKhrSeECPEG2tQhVRtioiOxXdEKAuo+LzQHhVk1XvGQTFC9KsH5dp3RYUUCP5GdY+jMkKgIkKCViE9L9Tg14Myp6qXZGtmSSxPisWWT4VdDq77XqUv5w9fD+kLuxwBl36kkkW9vA8IrWuAkqCEN7ZSVGxYnxSkN1AaFLsWyiMhbwYr/aDgN90KlyjkZb+O8TkgSl9AVafYJS/aqnXTsbiFU1FQzam2p33ryS8/KEpfQfWgkqd9eLXYYp/jjcOpwmCLNNdi8Wt4B6uez8P3O1ErtP9nF7V6PgNo9B7Fn3QUltMBodV3UBKUij8dpeWqo04K5dxAaVDRc7rk/1D+dlTP57FZjUztmjpFOSCKqqCqU3sOIulFmYMHxY6TQbWg6NbuFfP5oFiB9Ks7xVZ60RwXLp/Y/VloLlf2/U6udv74/Xhp27YD8dIK3k8UrU0I5V9BSVAy4qUlI4spyKWgNKhM7yv1UtOFcrmay5X3Dl2l483Oo0wKby1vrE5Fg0Yl4lHri6ko/+ZygRJv493YTBbn2Yrs1H3ksNirEB3YX7sQ3UcOAMV85ECa4iUdE0LekJKg+PHMG6jQWGYH5cXYfeSwQwgTXzopNKQOqjhl7vxovUvBu/sGQQdC1aF95pBmo+TFEnXIp8FQo3Nwv/vCcf7w/fP+hWPbgeqVga6jNvICYXIhJUH5+48paKCZsPoPCg8ZKQ0qvhBEqo3OHxTajYEqTvnoVdC6KkarNqGoDPNeOWKvztv5t+vX3XnzXsl5h7bw/sRvQv5MmfdKFixrsY7kvzwpOM8LNShavtS0/yYF5zE3Jhe1+179yun86/PjmFSTq9r3vGkcU6uVOqnsQ2hyWYl54pSK/iS2GBOmRI7peN/rnfn8y/3HcWeMx/hfdTFa/OuTQq5ikpP/GbWznH+6Pu/G/gU=\", BinaryEncoding.Base64), Compression.Deflate),",
+                "    Rows = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"joined\", type number}, {\"age\", type number}, {\"starters\", type number}, {\"active\", type number}, {\"retention\", type number}, {\"cohort\", type text}, {\"month\", type text}, {\"inactive\", type number}}, \"en-NZ\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

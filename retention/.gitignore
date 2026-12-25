@@ -1,0 +1,7 @@
+!/Dashboard.html
+.pbi/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*

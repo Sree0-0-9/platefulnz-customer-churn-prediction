@@ -1,0 +1,504 @@
+{
+  "number": "05",
+  "title": "PlatefulNZ retention",
+  "lens": "Customer analytics",
+  "tool": "K-Means",
+  "prompt": "Who comes back for another box?",
+  "kind": "Extension",
+  "author": "Sreenath Suman",
+  "headline": "54.7% at month 3",
+  "question": "Which customers return after their first box?",
+  "decision": "Compare mature cohorts first. Use recency, frequency and spend to choose a retention test, not to claim a campaign worked.",
+  "method": [
+    "New synthetic purchase panel for January to December. It neither uses nor reproduces the private academic records. The original churn model predicts an outcome. This extension describes repeat purchases.",
+    "SQL groups customers by first paid month. For each age divide distinct returning buyers by original buyers. Missing future cells stay unobserved. The combined rate is weighted by eligible starting counts.",
+    "At December close transform each RFM feature with log(1+x), standardise, then run K-Means with 15 initialisations. The best sampled silhouette among 3 to 6 groups favoured 4. Group numbers rank mean spend, not risk.",
+    "Do not use December segments to predict earlier retention. Spending and frequency both depend on tenure. Compare similar tenure groups and randomise a targeted intervention before making claims."
+  ],
+  "views": [
+    {
+      "label": "Segments",
+      "chart": "Average spend per customer by behaviour group",
+      "bars": [
+        [
+          "Group 1",
+          1174.49,
+          "$"
+        ],
+        [
+          "Group 2",
+          592.42,
+          "$"
+        ],
+        [
+          "Group 3",
+          290.65,
+          "$"
+        ],
+        [
+          "Group 4",
+          163.16,
+          "$"
+        ]
+      ],
+      "cards": [
+        [
+          "Customers",
+          "2,400"
+        ],
+        [
+          "Orders",
+          "19,658"
+        ],
+        [
+          "Groups",
+          "4"
+        ],
+        [
+          "Silhouette",
+          "0.444"
+        ]
+      ],
+      "finding": "Group 1 accounts for 60.1% of revenue. Compare customer tenure before interpreting higher spend as stronger loyalty.",
+      "headers": [
+        "Group",
+        "Buyers",
+        "Gap (mo)",
+        "Orders",
+        "Tenure (mo)",
+        "Next step"
+      ],
+      "rows": [
+        [
+          "Group 1",
+          769,
+          "0.3",
+          "15.4",
+          "7.4",
+          "Reward loyalty"
+        ],
+        [
+          "Group 2",
+          604,
+          "5.0",
+          "7.7",
+          "8.9",
+          "Test win back"
+        ],
+        [
+          "Group 3",
+          583,
+          "0.2",
+          "3.8",
+          "2.4",
+          "Support onboarding"
+        ],
+        [
+          "Group 4",
+          444,
+          "6.0",
+          "2.2",
+          "7.4",
+          "Test win back"
+        ]
+      ],
+      "note": "Gap is months since last purchase. Orders and tenure are per buyer. Suggested actions are hypotheses, not measured campaign effects."
+    },
+    {
+      "label": "Month 1",
+      "chart": "Buyers returning 1 month after first order",
+      "bars": [
+        [
+          "Jan",
+          78.07,
+          "%"
+        ],
+        [
+          "Feb",
+          76.58,
+          "%"
+        ],
+        [
+          "Mar",
+          75.73,
+          "%"
+        ],
+        [
+          "Apr",
+          80.41,
+          "%"
+        ],
+        [
+          "May",
+          77.4,
+          "%"
+        ],
+        [
+          "Jun",
+          72.64,
+          "%"
+        ],
+        [
+          "Jul",
+          78.84,
+          "%"
+        ],
+        [
+          "Aug",
+          71.56,
+          "%"
+        ],
+        [
+          "Sep",
+          74.75,
+          "%"
+        ],
+        [
+          "Oct",
+          68.66,
+          "%"
+        ],
+        [
+          "Nov",
+          76.67,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Eligible cohorts",
+          "11"
+        ],
+        [
+          "First buyers",
+          "2,213"
+        ],
+        [
+          "Returned",
+          "1,670"
+        ],
+        [
+          "Retention",
+          "75.5%"
+        ]
+      ],
+      "finding": "1,670 buyers placed at least one order in month 1. Only cohorts old enough to reach this month enter the denominator.",
+      "headers": [
+        "First order",
+        "Starters",
+        "Returned",
+        "Retention"
+      ],
+      "rows": [
+        [
+          "01 Jan",
+          187,
+          146,
+          "78.1%"
+        ],
+        [
+          "02 Feb",
+          222,
+          170,
+          "76.6%"
+        ],
+        [
+          "03 Mar",
+          206,
+          156,
+          "75.7%"
+        ],
+        [
+          "04 Apr",
+          194,
+          156,
+          "80.4%"
+        ],
+        [
+          "05 May",
+          208,
+          161,
+          "77.4%"
+        ],
+        [
+          "06 Jun",
+          201,
+          146,
+          "72.6%"
+        ],
+        [
+          "07 Jul",
+          189,
+          149,
+          "78.8%"
+        ],
+        [
+          "08 Aug",
+          211,
+          151,
+          "71.6%"
+        ],
+        [
+          "09 Sep",
+          198,
+          148,
+          "74.7%"
+        ],
+        [
+          "10 Oct",
+          217,
+          149,
+          "68.7%"
+        ],
+        [
+          "11 Nov",
+          180,
+          138,
+          "76.7%"
+        ]
+      ],
+      "note": "A buyer can skip a month and return later. This is repeat purchasing, not uninterrupted subscription survival."
+    },
+    {
+      "label": "Month 3",
+      "chart": "Buyers returning 3 months after first order",
+      "bars": [
+        [
+          "Jan",
+          52.41,
+          "%"
+        ],
+        [
+          "Feb",
+          53.6,
+          "%"
+        ],
+        [
+          "Mar",
+          57.28,
+          "%"
+        ],
+        [
+          "Apr",
+          53.09,
+          "%"
+        ],
+        [
+          "May",
+          57.21,
+          "%"
+        ],
+        [
+          "Jun",
+          55.72,
+          "%"
+        ],
+        [
+          "Jul",
+          59.26,
+          "%"
+        ],
+        [
+          "Aug",
+          53.08,
+          "%"
+        ],
+        [
+          "Sep",
+          50.51,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Eligible cohorts",
+          "9"
+        ],
+        [
+          "First buyers",
+          "1,816"
+        ],
+        [
+          "Returned",
+          "993"
+        ],
+        [
+          "Retention",
+          "54.7%"
+        ]
+      ],
+      "finding": "993 buyers placed at least one order in month 3. Only cohorts old enough to reach this month enter the denominator.",
+      "headers": [
+        "First order",
+        "Starters",
+        "Returned",
+        "Retention"
+      ],
+      "rows": [
+        [
+          "01 Jan",
+          187,
+          98,
+          "52.4%"
+        ],
+        [
+          "02 Feb",
+          222,
+          119,
+          "53.6%"
+        ],
+        [
+          "03 Mar",
+          206,
+          118,
+          "57.3%"
+        ],
+        [
+          "04 Apr",
+          194,
+          103,
+          "53.1%"
+        ],
+        [
+          "05 May",
+          208,
+          119,
+          "57.2%"
+        ],
+        [
+          "06 Jun",
+          201,
+          112,
+          "55.7%"
+        ],
+        [
+          "07 Jul",
+          189,
+          112,
+          "59.3%"
+        ],
+        [
+          "08 Aug",
+          211,
+          112,
+          "53.1%"
+        ],
+        [
+          "09 Sep",
+          198,
+          100,
+          "50.5%"
+        ]
+      ],
+      "note": "A buyer can skip a month and return later. This is repeat purchasing, not uninterrupted subscription survival."
+    },
+    {
+      "label": "Month 6",
+      "chart": "Buyers returning 6 months after first order",
+      "bars": [
+        [
+          "Jan",
+          33.69,
+          "%"
+        ],
+        [
+          "Feb",
+          41.89,
+          "%"
+        ],
+        [
+          "Mar",
+          38.35,
+          "%"
+        ],
+        [
+          "Apr",
+          35.57,
+          "%"
+        ],
+        [
+          "May",
+          34.62,
+          "%"
+        ],
+        [
+          "Jun",
+          40.8,
+          "%"
+        ]
+      ],
+      "cards": [
+        [
+          "Eligible cohorts",
+          "6"
+        ],
+        [
+          "First buyers",
+          "1,218"
+        ],
+        [
+          "Returned",
+          "458"
+        ],
+        [
+          "Retention",
+          "37.6%"
+        ]
+      ],
+      "finding": "458 buyers placed at least one order in month 6. Only cohorts old enough to reach this month enter the denominator.",
+      "headers": [
+        "First order",
+        "Starters",
+        "Returned",
+        "Retention"
+      ],
+      "rows": [
+        [
+          "01 Jan",
+          187,
+          63,
+          "33.7%"
+        ],
+        [
+          "02 Feb",
+          222,
+          93,
+          "41.9%"
+        ],
+        [
+          "03 Mar",
+          206,
+          79,
+          "38.3%"
+        ],
+        [
+          "04 Apr",
+          194,
+          69,
+          "35.6%"
+        ],
+        [
+          "05 May",
+          208,
+          72,
+          "34.6%"
+        ],
+        [
+          "06 Jun",
+          201,
+          82,
+          "40.8%"
+        ]
+      ],
+      "note": "A buyer can skip a month and return later. This is repeat purchasing, not uninterrupted subscription survival."
+    }
+  ],
+  "axis": "cohort",
+  "split": "month",
+  "metrics": [
+    "retention",
+    "active",
+    "starters",
+    "inactive"
+  ]
+}
